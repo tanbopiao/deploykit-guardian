@@ -119,3 +119,13 @@ python3 modules/site-channel.py guide --out ./channel
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## deploy-templates — 通用部署三件套模板
+
+从多条真实部署线实战沉淀的通用部署模板：`precheck`（环境探测）→ `deploy`（幂等部署）→ `verify`（验收），
+配套 `guardian` 装后守护使用。见 [deploy-templates/README.md](deploy-templates/README.md)。
+
+## security-baseline — 服务器安全基线
+
+私有化部署后的安全加固清单（HTTPS / 访问控制 / 限频 / 审计 / 备份），
+配套 `baseline-check.sh` 一键只读体检。见 [security-baseline/README.md](security-baseline/README.md)。
