@@ -43,7 +43,9 @@ DeployKit Guardian 是一套开源的**装后守护**工具，为"一键部署"�
 | --- | --- |
 | DeepSeek Harness (DSH) 0.2.2-rc.5 | 探测 → 安装 → 安全基线 → 验收：全部通过 |
 | Jiuwen Swarm（九问）0.1.22 | SDK 安装 + 冒烟通过 |
-| SoduWork | 全链路绿灯：探测 → 部署 → 基线 0 FAIL → 验收 5/5 |
+| SoduWork（主干 commit `405c26c`，2026-12-05） | 全链路绿灯：探测 → 部署 → 基线 0 FAIL → 验收 5/5 |
+
+以上记录对应标注版本；体验包的部署脚本已默认固定到实测版本，上游新版本有破坏性变更也不影响按标注版本复现。2026-12-06 复核：DSH（npm latest）与九问（PyPI latest）仍为上述实测版本，记录可原样复现。
 
 产出这些记录的一条命令体验动线在
 [ai-deploy-suite](https://github.com/tanbopiao/ai-deploy-suite)——克隆后
