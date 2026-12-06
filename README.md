@@ -36,6 +36,22 @@ DeployKit Guardian is an open-source **post-deploy guardian** for systems instal
 [Platform support](#platform-support)); the plain `bash start-auto-deploy.sh …`
 and `guardian/guardian.sh …` paths remain fully valid and unchanged.
 
+## Proven in the field
+
+The same pipeline has been run end-to-end against three mainstream open-source
+AI projects (2026-12-05, real runs, not simulations):
+
+| Target | Result |
+| --- | --- |
+| DeepSeek Harness (DSH) 0.2.2-rc.5 | precheck → install → security baseline → acceptance: all PASS |
+| Jiuwen Swarm (九问) 0.1.22 | SDK install + smoke check passed |
+| SoduWork | full pipeline green: precheck → deploy → baseline 0 FAIL → acceptance 5/5 |
+
+The one-command experience flow that produced these runs lives in
+[ai-deploy-suite](https://github.com/tanbopiao/ai-deploy-suite) — clone it and
+run `bash experience.sh <dsh|jiuwen|soduwork>` to reproduce the same path on
+your own machine.
+
 ## Platform support
 
 | Feature | Linux | macOS | Windows native | WSL2 |

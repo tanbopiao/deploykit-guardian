@@ -35,6 +35,20 @@ DeployKit Guardian 是一套开源的**装后守护**工具，为"一键部署"�
 `start.sh` 只是统一 Python 入口 `start.py` 的薄包装（见下方「平台支持」）；
 原有的 `bash start-auto-deploy.sh …` 与 `guardian/guardian.sh …` 用法保持不变。
 
+## 实战验证
+
+同一套链路已在三个主流开源 AI 项目上端到端实跑通过（2026-12-05，真实运行记录，非演示）：
+
+| 目标 | 结果 |
+| --- | --- |
+| DeepSeek Harness (DSH) 0.2.2-rc.5 | 探测 → 安装 → 安全基线 → 验收：全部通过 |
+| Jiuwen Swarm（九问）0.1.22 | SDK 安装 + 冒烟通过 |
+| SoduWork | 全链路绿灯：探测 → 部署 → 基线 0 FAIL → 验收 5/5 |
+
+产出这些记录的一条命令体验动线在
+[ai-deploy-suite](https://github.com/tanbopiao/ai-deploy-suite)——克隆后
+`bash experience.sh <dsh|jiuwen|soduwork>` 即可在你自己的机器上复现同样路径。
+
 ## 平台支持
 
 | 能力 | Linux | macOS | Windows 原生 | WSL2 |
