@@ -40,6 +40,13 @@
 - **指纹优先**：回执与上报只携带指纹与级别，不携带用户内容。
 - **干净卸载**：任何组件一条命令完整移除，无残留。
 
+## 发版节奏
+
+- 遵循 [SemVer](https://semver.org/spec/v2.0.0.html) 与 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)；每次发版同日完成三件事：CHANGELOG 条目、git tag、GitHub Release。
+- **patch**：缺陷修复；安全修复合入后 48 小时内单独发版，其余 patch 可随下一个 minor 一并发布。
+- **minor**：一件 B 线能力（或等价功能集）验收通过即发，不以日历为节拍。
+- **major**：含破坏性变更时升主版本，发布说明附迁移指引，并在本路线图提前标注变更点。
+
 ## 参与
 
 见 [CONTRIBUTING.md](CONTRIBUTING.md)。路线图建议与方向性提案欢迎开 Issue 讨论；代码贡献遵循 DCO 签署。
