@@ -1,0 +1,32 @@
+[project]
+name = "deploykit-guardian-mcp"
+version = "0.1.0"
+description = "Give any MCP client the DeployKit Guardian toolkit: baseline fingerprints, read-only patrol, static receipt page, and companion-service self-healing (bounded restart + backoff + audit). MCP over stdio, pure stdlib."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "tanbopiao" }]
+keywords = ["mcp", "model-context-protocol", "guardian", "self-healing", "deploy"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Topic :: System :: Systems Administration",
+]
+
+[project.urls]
+Homepage = "https://github.com/tanbopiao/deploykit-guardian"
+Repository = "https://github.com/tanbopiao/deploykit-guardian"
+
+[project.scripts]
+deploykit-guardian-mcp = "server:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["server"]

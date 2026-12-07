@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- MCP adapter `adapters/mcp/server.py` (PyPI: `deploykit-guardian-mcp`): the
+  guardian toolkit as 9 MCP tools over stdio (baseline add/list, patrol, page,
+  selfheal add/tick/status/reset/audit). Single-file, pure stdlib, JSON-RPC
+  2.0; subprocess argv calls (no shell interpolation), service-name allowlist,
+  no credentials read or stored. Acceptance test `tests/test_mcp_server.sh`
+  (33 checks: initialize/tools-list/tools-call round-trip, injection-style
+  name rejection, GUARDIAN_HOME isolation).
 - B2 companion-service self-healing guardian: `guardian/selfheal.sh` (wired as
   `guardian.sh selfheal …`) — bounded restart (capped attempts, fail-closed
   circuit breaker requiring explicit `selfheal reset`), exponential backoff

@@ -53,6 +53,10 @@ DeployKit Guardian 是一套开源的**装后守护**工具，为"一键部署"�
 
 一份可直接跑的演示（一个会自愈的抖动服务＋一个永远起不来的服务——看熔断怎么打开）在 [examples/selfheal-demo](examples/selfheal-demo/selfheal-demo.sh)。
 
+### MCP 适配
+
+全部守护能力同时以 MCP（Model Context Protocol）服务器形式暴露——stdio 上的 9 个工具，单文件零第三方依赖——任意 MCP 客户端（Claude、OpenCode、Cline 等）都能直接驱动基线指纹、巡检、回执页与自愈。详见 [adapters/mcp/README.md](adapters/mcp/README.md)；安装：`pip install deploykit-guardian-mcp`。
+
 ## 实战验证
 
 同一套链路已在三个主流开源 AI 项目上端到端实跑通过（2026-12-05，真实运行记录，非演示）：

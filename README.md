@@ -61,6 +61,15 @@ A runnable walkthrough (a flaky service that recovers, and one that never
 does — the circuit opens) lives in
 [examples/selfheal-demo](examples/selfheal-demo/selfheal-demo.sh).
 
+### MCP adapter
+
+All guardian capabilities are also exposed as an MCP (Model Context Protocol)
+server — 9 tools over stdio, single-file, pure stdlib — so any MCP client
+(Claude, OpenCode, Cline, …) can drive baseline fingerprints, patrol, the
+receipt page and self-healing directly. See
+[adapters/mcp/README.md](adapters/mcp/README.md); install with
+`pip install deploykit-guardian-mcp`.
+
 ## Proven in the field
 
 The same pipeline has been run end-to-end against three mainstream open-source
