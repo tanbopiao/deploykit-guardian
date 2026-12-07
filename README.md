@@ -9,7 +9,7 @@
 DeployKit Guardian is an open-source **post-deploy guardian** for systems installed by one-click deploy kits. When the installer finishes, the real-world pain begins: who watches the system, how do you notice drift, what breaks silently. Guardian answers this: **the deployed system speaks for itself.**
 
 - **B1 — One-click deploy kit** (included): fully scripted deploy with precheck, troubleshooting, snapshots and an append-only audit ledger.
-- **B2 — Post-deploy guardian v0** (included): hourly heartbeat (outbound-only), read-only baseline fingerprint checks, 3-level anomaly classification, and a static receipt page.
+- **B2 — Post-deploy guardian v0** (included): hourly heartbeat (outbound-only), read-only baseline fingerprint checks, 3-level anomaly classification, a static receipt page, and companion-service self-healing (bounded restart + exponential backoff + append-only audit).
 - **B3 — Deploy archive market** (planned): public archive of deploy packages with environment fit and verification records.
 - **B4 — Website deploy channel** (planned): drag-and-drop publishing for non-developers.
 
@@ -35,6 +35,31 @@ DeployKit Guardian is an open-source **post-deploy guardian** for systems instal
 `start.sh` is a thin wrapper around the unified Python entry `start.py` (see
 [Platform support](#platform-support)); the plain `bash start-auto-deploy.sh …`
 and `guardian/guardian.sh …` paths remain fully valid and unchanged.
+
+### Companion-service self-healing
+
+Guardian can also *act*, within strict bounds: register a companion service
+(the sidecar services that one-click deploys tend to accumulate) and it will
+restart it when it dies — with a capped number of attempts, exponential
+backoff, and an append-only audit trail. When attempts run out, the circuit
+opens (fail-closed) instead of looping forever; an explicit `selfheal reset`
+by the operator closes it again.
+
+```sh
+# register a companion service: start command + liveness check
+./start.sh guardian selfheal add my-sidecar "systemctl start my-sidecar" "systemctl is-active --quiet my-sidecar"
+
+# supervision runs one tick per minute (cron, outbound-only, no daemon)
+./start.sh guardian selfheal start
+
+# inspect state and the audit trail
+./start.sh guardian selfheal status
+./start.sh guardian selfheal audit
+```
+
+A runnable walkthrough (a flaky service that recovers, and one that never
+does — the circuit opens) lives in
+[examples/selfheal-demo](examples/selfheal-demo/selfheal-demo.sh).
 
 ## Proven in the field
 

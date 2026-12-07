@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- B2 companion-service self-healing guardian: `guardian/selfheal.sh` (wired as
+  `guardian.sh selfheal …`) — bounded restart (capped attempts, fail-closed
+  circuit breaker requiring explicit `selfheal reset`), exponential backoff
+  (base doubling per failure, capped), and an append-only audit ledger
+  (`audit.jsonl`, never truncated). Cron-driven one-minute ticks, no daemon,
+  no inbound ports; capability distilled from upstream proposal #1665
+  (closed as not planned 2026-12-07).
+- Runnable demo `examples/selfheal-demo/selfheal-demo.sh` (flaky service
+  recovers; dead service trips the circuit exactly once).
+- Acceptance test `tests/test_selfheal.sh` (13 checks: crash/restart/backoff
+  window/recovery/circuit-open-exactly-once/bounded attempts/reset/append-only).
+
 ## [0.4.0] - 2026-11-20
 
 ### Added

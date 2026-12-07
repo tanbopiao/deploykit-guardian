@@ -187,7 +187,7 @@ EOF
 
 # ---- uninstall (one command, clean) -------------------------------------------
 cmd_uninstall() {
-  (crontab -l 2>/dev/null | grep -vF "guardian.sh heartbeat cron") | crontab - 2>/dev/null || true
+  (crontab -l 2>/dev/null | grep -vF "guardian.sh heartbeat cron"; crontab -l 2>/dev/null | grep -vF "selfheal.sh tick") | crontab - 2>/dev/null || true
   if [ -d "$GUARDIAN_HOME" ]; then
     rm -rf "$GUARDIAN_HOME" && echo "guardian uninstalled cleanly (cron entry removed, no residue)"
   else
@@ -200,6 +200,7 @@ case "${1:-}" in
   baseline) cmd_baseline "$@";;
   patrol)   cmd_patrol;;
   heartbeat) cmd_heartbeat "$@";;
+  selfheal) shift; bash "$(dirname "$(readlink -f "$0")")/selfheal.sh" "$@";;
   page)     cmd_page;;
   uninstall) cmd_uninstall;;
   *) cat <<'USAGE'
@@ -208,6 +209,7 @@ guardian.sh — post-deploy guardian v0 (outbound-only, read-only)
   baseline list         list registered baselines
   patrol                run one patrol round (read-only fingerprint check)
   heartbeat run|start|stop   one ping / install hourly cron / remove cron
+  selfheal add|tick|start|stop|status|reset|audit   companion-service self-healing (bounded restart + backoff + audit)
   page                  (re)render static receipt page
   uninstall             remove all guardian components in one command
 Env: GUARDIAN_HOME (default ~/.guardian), GUARDIAN_WEBHOOK_URL (optional),

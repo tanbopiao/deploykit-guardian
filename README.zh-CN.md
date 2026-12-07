@@ -9,7 +9,7 @@
 DeployKit Guardian 是一套开源的**装后守护**工具，为"一键部署"装出来的系统提供部署完成之后的看护能力。装完只是开始：谁来盯着、漂移了怎么发现、坏了谁先知道——守护回答这个问题：**装好的系统自己会说话。**
 
 - **B1 —— 一键部署套件**（已含）：全自动部署脚本，带预检、自动排障、快照备份和只增不覆盖的审计台账。
-- **B2 —— 装后守护 v0**（已含）：每小时心跳（仅出站）、只读基线指纹巡检、三级异常分级、静态回执页。
+- **B2 —— 装后守护 v0**（已含）：每小时心跳（仅出站）、只读基线指纹巡检、三级异常分级、静态回执页，外加伴生服务自愈守护（有界重启＋指数退避＋只增审计账）。
 - **B3 —— 部署包档案市场**（规划中）：部署包的公开档案，含适用环境与验证记录。
 - **B4 —— 网站部署通道**（规划中）：面向非开发者的拖拽式一键上线。
 
@@ -34,6 +34,24 @@ DeployKit Guardian 是一套开源的**装后守护**工具，为"一键部署"�
 
 `start.sh` 只是统一 Python 入口 `start.py` 的薄包装（见下方「平台支持」）；
 原有的 `bash start-auto-deploy.sh …` 与 `guardian/guardian.sh …` 用法保持不变。
+
+### 伴生服务自愈守护
+
+守护也能在严格边界内「动手」：登记一个伴生服务（一键部署装完系统后常见的边车服务），它挂了就拉起——重启次数有上限、间隔按指数退避、每一步都记进只增不覆盖的审计账。次数用完就熔断（宁可停手也不无限循环），需要人显式执行 `selfheal reset` 才重新闭合。
+
+```sh
+# 登记伴生服务：启动命令＋存活检查
+./start.sh guardian selfheal add my-sidecar "systemctl start my-sidecar" "systemctl is-active --quiet my-sidecar"
+
+# 监管每分钟一拍（cron 驱动，仅出站，无常驻进程）
+./start.sh guardian selfheal start
+
+# 查看状态与审计账
+./start.sh guardian selfheal status
+./start.sh guardian selfheal audit
+```
+
+一份可直接跑的演示（一个会自愈的抖动服务＋一个永远起不来的服务——看熔断怎么打开）在 [examples/selfheal-demo](examples/selfheal-demo/selfheal-demo.sh)。
 
 ## 实战验证
 
